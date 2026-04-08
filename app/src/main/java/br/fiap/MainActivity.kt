@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -110,9 +111,12 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
                 var isEditable by rememberSaveable { mutableStateOf(true) }
                 var permitirNotificacoes by rememberSaveable { mutableStateOf(false) }
                 var nivelExperiencia by rememberSaveable { mutableFloatStateOf(10f) }
+                var selecionouFlutter by rememberSaveable { mutableStateOf(false) }
+                var selecionouAndroid by rememberSaveable { mutableStateOf(false) }
+                var selecionouIos by rememberSaveable { mutableStateOf(false) }
 
                 var tipoPerfil by rememberSaveable { mutableStateOf(TipoPerfil.ALUNO) }
-                var tipoInteresse by rememberSaveable { mutableStateOf(TipoInteresse.FLUTTER) }
+                var tipoInteresse by rememberSaveable { mutableStateOf(false) }
 
                 var mostrarResumo by remember { mutableStateOf(false) }
 
@@ -124,9 +128,9 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
                     ) {
 
                         val interesse = buildList {
-                            if (tipoInteresse == TipoInteresse.FLUTTER) add("Flutter")
-                            if (tipoInteresse == TipoInteresse.ANDROID) add("Android")
-                            if (tipoInteresse == TipoInteresse.IOS) add("IOS")
+                            if (selecionouFlutter) add("Flutter")
+                            if (selecionouAndroid) add("Android")
+                            if (selecionouIos) add("iOS")
                         }
                         val perfil =
                             when (tipoPerfil) {
@@ -138,18 +142,28 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
 
                         Text(
                             text = "Nome: ${nomePerfil.ifBlank { "Não informado!" }}",
+                            style = MaterialTheme.typography.headlineSmall
                         )
+                        Spacer(modifier = Modifier.height(25.dp))
                         Text(
-                            text = "Perfil: $perfil"
+                            text = "Perfil: $perfil",
+                            style = MaterialTheme.typography.headlineSmall
+
                         )
+                        Spacer(modifier = Modifier.height(25.dp))
                         Text(
-                            text = "Interesse: ${interesse.joinToString(", ")}"
+                            text = "Interesse: ${interesse.joinToString(", ")}",
+                            style = MaterialTheme.typography.headlineSmall
                         )
+                        Spacer(modifier = Modifier.height(25.dp))
                         Text(
-                            text = "Experiência: ${nivelExperiencia.toInt()}"
+                            text = "Experiência: ${nivelExperiencia.toInt()}",
+                            style = MaterialTheme.typography.headlineSmall
                         )
+                        Spacer(modifier = Modifier.height(25.dp))
                         Text(
-                            text = "Notificações $notificar"
+                            text = "Notificações $notificar",
+                            style = MaterialTheme.typography.headlineSmall
                         )
                         Spacer(modifier = Modifier.height(25.dp))
                         Button(onClick = {
@@ -222,9 +236,9 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.weight(1f)
                         ) {
-                            RadioButton(
-                                selected = tipoInteresse == TipoInteresse.FLUTTER,
-                                onClick = { tipoInteresse = TipoInteresse.FLUTTER }
+                            Checkbox(
+                                checked = selecionouFlutter,
+                                onCheckedChange = { selecionouFlutter = it }
                             )
                             Text("Flutter")
                         }
@@ -232,9 +246,9 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.weight(1f)
                         ) {
-                            RadioButton(
-                                selected = tipoInteresse == TipoInteresse.ANDROID,
-                                onClick = { tipoInteresse = TipoInteresse.ANDROID }
+                            Checkbox(
+                                checked = selecionouAndroid,
+                                onCheckedChange = { selecionouAndroid = it }
                             )
 
                             Text("Android")
@@ -243,9 +257,9 @@ fun PerfilAppScreen(modifier: Modifier = Modifier) {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.weight(1f)
                         ) {
-                            RadioButton(
-                                selected = tipoInteresse == TipoInteresse.IOS,
-                                onClick = { tipoInteresse = TipoInteresse.IOS }
+                            Checkbox(
+                                checked = selecionouIos,
+                                onCheckedChange = { selecionouIos = it }
                             )
 
                             Text("IOS")
